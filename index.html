@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserName Saver</title>
+</head>
+<body>
+    <!-- hackerrank 6th problem -->
+    <h1>Save UserName</h1>
+     <input type="text" placeholder="ex:vitesh@123" id="inp">
+     <button id="btn">Enter</button>
+     <p id="para">UserName : </p>
+    <script>
+  let para = document.getElementById("para");
+  let inp = document.getElementById("inp");
+  let btn = document.getElementById("btn");
+
+  let newUser = () => {
+    let username = inp.value.trim();
+    para.innerText = `UserName : ${username}`;
+    localStorage.setItem("username", username);
+    inp.value = "";
+  };
+
+  btn.addEventListener("click", newUser);
+</script>
+</body>
+</html>
